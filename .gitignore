@@ -1,0 +1,33 @@
+
+# PlatformIO
+.pio/
+
+# VS Code
+.vscode/
+
+# Build outputs
+build/
+cmake-build-*/
+*.o
+*.a
+*.elf
+*.bin
+*.map
+
+# ESP-IDF configuration
+sdkconfig
+sdkconfig.*
+!sdkconfig.defaults
+
+# Private credentials
+include/secrets.h
+server/.env
+server/mosquitto/passwd
+
+# Python cache
+__pycache__/
+*.pyc
+
+# Temporary files
+*.tmp
+*.log
