@@ -1,15 +1,21 @@
 
 /*
- * BCA152 - Smart Home Project
- * Main program for each ESP32 room node.
+ * main.c - BCA152 Project 3, ESP-IDF entry point (app_main).
  *
- * This file starts the ESP32 and prepares the sensors,
- * Wi-Fi connection, time synchronization, and FreeRTOS tasks.
+ * Start-up:
+ *   1. Initialize NVS and shared objects.
+ *   2. Print the node identity (room, device ID, MAC).
+ *   3. Initialize GPIO, ADC, and DHT11 sensors.
+ *   4. Start Wi-Fi and time synchronization.
+ *   5. Create the sensor, upload, and monitor tasks.
+ *   6. Start door control on the living-room node only.
  */
 
 #include <stdio.h>
+
 #include "freertos/FreeRTOS.h"
 #include "freertos/task.h"
+
 #include "nvs_flash.h"
 #include "esp_mac.h"
 #include "esp_system.h"
@@ -26,17 +32,14 @@
 
 static const char *TAG = "main";
 
-/* Shared objects used by the different tasks */
 EventGroupHandle_t g_net_events;
 QueueHandle_t g_reading_queue;
 
-/* Handles for monitoring the running tasks */
 static TaskHandle_t s_sensor_h;
 static TaskHandle_t s_upload_h;
 static TaskHandle_t s_monitor_h;
 
-
-/* Displays the node status and task memory information periodically */
+/* Reports system health and task stack usage periodically. */
 void monitor_task(void *arg)
 {
     for (;;) {
@@ -64,7 +67,6 @@ void monitor_task(void *arg)
             (unsigned long)s.wifi_disconnects
         );
 
-        /* Check how much stack space is still available */
         ESP_LOGI("health",
             "stack free: sensor=%u upload=%u monitor=%u",
             (unsigned)uxTaskGetStackHighWaterMark(s_sensor_h),
@@ -74,10 +76,9 @@ void monitor_task(void *arg)
     }
 }
 
-
 void app_main(void)
 {
-    /* Initialize NVS because the Wi-Fi system needs it */
+    /* Initialize NVS storage. */
     esp_err_t err = nvs_flash_init();
 
     if (err == ESP_ERR_NVS_NO_FREE_PAGES ||
@@ -89,7 +90,7 @@ void app_main(void)
 
     ESP_ERROR_CHECK(err);
 
-    /* Create the event group and queue shared by the tasks */
+    /* Create shared objects used by the FreeRTOS tasks. */
     g_net_events = xEventGroupCreate();
 
     g_reading_queue = xQueueCreate(
@@ -101,27 +102,31 @@ void app_main(void)
 
     configASSERT(g_net_events && g_reading_queue);
 
-    /* Get the MAC address of this ESP32 */
+    /* Get and display the ESP32 MAC address. */
     uint8_t mac[6];
+
     esp_read_mac(mac, ESP_MAC_WIFI_STA);
 
-    /* Print the room and device information */
     ESP_LOGI(TAG, "==============================================");
-    ESP_LOGI(TAG, " Smart Home Room Node");
-    ESP_LOGI(TAG, " Room      : %s", NODE_ROOM);
-    ESP_LOGI(TAG, " Device ID : %s", NODE_ID);
-    ESP_LOGI(TAG, " MAC       : %02X:%02X:%02X:%02X:%02X:%02X",
-             mac[0], mac[1], mac[2],
-             mac[3], mac[4], mac[5]);
+    ESP_LOGI(TAG, " BCA152 Project 3 node");
+    ESP_LOGI(TAG, " room      : %s", NODE_ROOM);
+    ESP_LOGI(TAG, " device id : %s", NODE_ID);
+
+    ESP_LOGI(TAG,
+        " MAC       : %02X:%02X:%02X:%02X:%02X:%02X",
+        mac[0], mac[1], mac[2],
+        mac[3], mac[4], mac[5]
+    );
+
     ESP_LOGI(TAG, "==============================================");
 
-    /* Prepare the sensors and start the network services */
+    /* Initialize sensors and start network services. */
     ESP_ERROR_CHECK(sensors_init());
 
     wifi_mgr_start();
     time_sync_start();
 
-    /* Start the tasks responsible for reading and sending data */
+    /* Create the main FreeRTOS tasks. */
     xTaskCreatePinnedToCore(
         sensor_task,
         "sensor",
@@ -150,10 +155,10 @@ void app_main(void)
         &s_monitor_h
     );
 
-    /* Only the living room node uses the servo and MQTT door control */
 #if NODE_HAS_SERVO
+    /* Only the living-room node controls the door servo and MQTT. */
     door_start();
 #endif
 
-    ESP_LOGI(TAG, "Node initialization complete. Tasks are running.");
+    ESP_LOGI(TAG, "all tasks started");
 }
