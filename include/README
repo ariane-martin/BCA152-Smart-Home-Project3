@@ -1,37 +1,35 @@
+﻿# Include Directory
 
-This directory is intended for project header files.
+## Overview
 
-A header file is a file containing C declarations and macro definitions
-to be shared between several project source files. You request the use of a
-header file in your project source file (C, C++, etc) located in `src` folder
-by including it, with the C preprocessing directive `#include'.
+The `include/` directory contains private configuration files required by the BCA152 Smart Home Project 3 firmware.
 
-```src/main.c
+## Current Files
 
-#include "header.h"
+| File | Description |
+|---|---|
+| `secrets.h` | Stores private Wi-Fi, InfluxDB, MQTT, and door-access configuration values. |
+| `README` | Describes the purpose of this directory. |
 
-int main (void)
-{
- ...
-}
-```
+## Private Configuration
 
-Including a header file produces the same results as copying the header file
-into each source file that needs it. Such copying would be time-consuming
-and error-prone. With a header file, the related declarations appear
-in only one place. If they need to be changed, they can be changed in one
-place, and programs that include the header file will automatically use the
-new version when next recompiled. The header file eliminates the labor of
-finding and changing all the copies as well as the risk that a failure to
-find one copy will result in inconsistencies within a program.
+The `secrets.h` file provides configuration values used by the firmware, including:
 
-In C, the convention is to give header files names that end with `.h'.
+- Wi-Fi network credentials.
+- InfluxDB server URL and authentication token.
+- InfluxDB organization and bucket.
+- MQTT broker connection details.
+- MQTT authentication credentials.
+- Door-access configuration.
 
-Read more about using header files in official GCC documentation:
+These values are referenced by the firmware modules during initialization and communication.
 
-* Include Syntax
-* Include Operation
-* Once-Only Headers
-* Computed Includes
+## Security
 
-https://gcc.gnu.org/onlinedocs/cpp/Header-Files.html
+The `secrets.h` file contains sensitive configuration information and must not be published in the public GitHub repository.
+
+It is excluded from Git tracking through the root `.gitignore` file.
+
+Each developer or deployment environment must provide its own valid private configuration file.
+
+**Important:** Never share actual passwords, API tokens, or access codes in public documentation.

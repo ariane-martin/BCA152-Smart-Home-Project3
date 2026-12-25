@@ -1,46 +1,25 @@
+﻿# Library Directory
 
-This directory is intended for project specific (private) libraries.
-PlatformIO will compile them to static libraries and link into the executable file.
+## Overview
 
-The source code of each library should be placed in a separate directory
-("lib/your_library_name/[Code]").
+The `lib/` directory is reserved for project-specific libraries used by the BCA152 Smart Home Project 3 firmware.
 
-For example, see the structure of the following example libraries `Foo` and `Bar`:
+## Current Contents
 
-|--lib
-|  |
-|  |--Bar
-|  |  |--docs
-|  |  |--examples
-|  |  |--src
-|  |     |- Bar.c
-|  |     |- Bar.h
-|  |  |- library.json (optional. for custom build options, etc) https://docs.platformio.org/page/librarymanager/config.html
-|  |
-|  |--Foo
-|  |  |- Foo.c
-|  |  |- Foo.h
-|  |
-|  |- README --> THIS FILE
-|
-|- platformio.ini
-|--src
-   |- main.c
+There are currently no custom project-specific library source files in this directory.
 
-Example contents of `src/main.c` using Foo and Bar:
-```
-#include <Foo.h>
-#include <Bar.h>
+The firmware implementation is organized primarily under the `src/` directory and uses the ESP-IDF framework and its available components.
 
-int main (void)
-{
-  ...
-}
+## Purpose
 
-```
+This directory may be used in the future to organize reusable project-specific modules.
 
-The PlatformIO Library Dependency Finder will find automatically dependent
-libraries by scanning project source files.
+A custom library can be placed in its own subdirectory containing the necessary source files, header files, and optional library configuration.
 
-More information about PlatformIO Library Dependency Finder
-- https://docs.platformio.org/page/librarymanager/ldf.html
+## Build Integration
+
+PlatformIO provides a Library Dependency Finder that can identify and build libraries used by the project.
+
+For additional information, refer to the official documentation:
+
+https://docs.platformio.org/page/librarymanager/ldf.html

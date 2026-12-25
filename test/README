@@ -1,11 +1,49 @@
+﻿# Test Directory
 
-This directory is intended for PlatformIO Test Runner and project tests.
+## Overview
 
-Unit Testing is a software testing method by which individual units of
-source code, sets of one or more MCU program modules together with associated
-control data, usage procedures, and operating procedures, are tested to
-determine whether they are fit for use. Unit testing finds problems early
-in the development cycle.
+The `test/` directory is reserved for testing activities related to the BCA152 Smart Home Project 3 firmware.
 
-More information about PlatformIO Unit Testing:
-- https://docs.platformio.org/en/latest/advanced/unit-testing/index.html
+The project uses ESP-IDF through PlatformIO.
+
+## Current Contents
+
+At present, this directory contains documentation only. No automated PlatformIO unit-test source files have been added.
+
+## Testing Approach
+
+The project functionality has been evaluated through hardware operation, firmware execution, and recorded demonstrations.
+
+The demonstration activities include:
+
+- Environmental sensor readings from the ESP32 room nodes.
+- Wi-Fi connectivity and data transmission.
+- InfluxDB sensor data logging.
+- Grafana dashboard monitoring.
+- MQTT broker communication.
+- Authorized door unlocking.
+- Automatic door relocking.
+- Manual door locking.
+- Rejection of incorrect access codes.
+
+The corresponding recorded demonstrations are documented in:
+
+`docs/documentary/README.md`
+
+## Future Automated Testing
+
+PlatformIO unit tests may be added to this directory to test individual software modules and functions.
+
+Potential testing areas include:
+
+- Sensor data validation.
+- Data conversion and processing.
+- MQTT command validation.
+- Door-control logic.
+- Application statistics.
+
+## PlatformIO Testing Documentation
+
+For information about the PlatformIO Unit Testing framework, refer to:
+
+https://docs.platformio.org/en/latest/advanced/unit-testing/index.html
